@@ -6,7 +6,7 @@
 /*   By: KarmaFaber <github.com/KarmaFaber>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 14:06:42 by KarmaFaber        #+#    #+#             */
-/*   Updated: 2026/11/26 10:27:48 by KarmaFaber       ###   ########.fr       */
+/*   Updated: 2026/12/02 10:04:16 by KarmaFaber       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,6 @@ typedef struct s_heap_snapshot
 	t_snapshot_zone		zones[MAX_ZONES];
 	t_snapshot_block	blocks[];
 }	t_heap_snapshot;
-
 
 /*
 ** Function prototypes for heap snapshot operations

@@ -1,10 +1,10 @@
 # Philosophers with a custom allocator
 
-Experimental C systems project pairing a multi-threaded Dining Philosophers simulation with a custom dynamic memory allocator across Linux/WSL and Windows 10 (MinGW64), built to showcase low-level memory management.
+Experimental C systems project pairing a multi-threaded Dining Philosophers simulation with a custom dynamic memory allocator across Linux/WSL (Ubuntu 22.04) and Windows 10, built to showcase low-level memory and multithreads management.
 
 ## Build and run
 
-**Linux/WSL + Windows 10**:
+**Linux/WSL (Ubuntu 22.04 bash terminal)  + Windows 10 (MSYS2 MINGW64 terminal)**:
 
 ```sh
 make
@@ -20,7 +20,7 @@ make philo-malloc
 Run individual tests from the repository root:
 
 - `make philo-test`(**Linux/WSL + Windows 10**): Philo integration smoke tests linked to the custom allocator.
-- `make allocator-test`(**Linux/WSL only**): allocator unit and multithreaded tests (Linux).
+- `make allocator-test`(**Linux/WSL only**): allocator unit and multithreaded tests.
 - `make philo-memory-test` (**Linux/WSL + Windows 10**): prints allocator snapshots before and after the simulation, then prints the final zone and block chains. Override the simulation arguments with `PHILO_ARGS`. It disables stdout buffering before initialization and uses a write-based helper for its own checkpoint labels, so the diagnostic does not add a stdio output buffer to the allocator snapshots. 
 
 For example (**Linux/WSL + Windows 10**):
@@ -41,9 +41,11 @@ make philo-memory-test PHILO_ARGS="195 800 200 200 2"
 ```
 
 **Linux/WSL:**
+
 ![alt text](img/image-4.png)
 
 **Windows 10:**
+
 ![alt text](img/image-5.png)
 
 Run it directly first. Piping to `tee` creates a log file even if compilation fails.
@@ -77,11 +79,12 @@ That simulation result alone is not a memory error. Check Valgrind's `HEAP SUMMA
   `test/strace.log`. All three run even if one fails; the target returns
   failure if any test fails. Logs are overwritten on each run.
 
-Windows 10 output:
+Windows 10 output (MSYS2 MINGW64 terminal):
 
 ![alt text](img/img_err_test.JPG)
 
-Linux/WSL output:
+Linux/WSL (Ubuntu 22.04):
+
 ![alt text](img/image-2.png)
 
 

@@ -6,27 +6,30 @@
 /*   By: KarmaFaber <github.com/KarmaFaber>         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 11:11:21 by KarmaFaber        #+#    #+#             */
-/*   Updated: 2026/11/26 10:43:17 by KarmaFaber       ###   ########.fr       */
+/*   Updated: 2026/12/02 10:05:18 by KarmaFaber       ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MALLOC_H
 # define MALLOC_H
 
-#include "platform.h"
 /*
 ** Define
 */
 #define GET_NEXT_BLOCK(zone, block) ((t_block *)((char *)(zone) + (block)->next_offset))
+
 #define ALIGN_16(x) (((x) + 15) & ~15)				//Align to 16 bytes
+
 #define TINY_LIMIT 1024								//TINY  - n = 1024 bytes
 #define SMALL_LIMIT 16384							//SMALL - m = 16384 bytes
+
 #define MIN_ZONE_BLOCKS 64
 #define MAX_ZONES 256
 
 /*
 ** includes
 */
+#include "platform.h"
 #include "libft.h"
 #include <stdio.h>
 #include <pthread.h>
